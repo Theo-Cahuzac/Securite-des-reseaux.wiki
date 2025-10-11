@@ -1,3 +1,4 @@
+```
 en 
 conf t
 ip domain-name formation.lab
@@ -19,6 +20,7 @@ int f0/0
 ip access-list standard ACL_NAT
 	permit 10.1.0.0 0.0.0.255
 	exit
+```
 
 Le principe du dhcp snooping (sécurité sur switch qui intervient au deuxième niveau du modèle OSI) est que le protocole contrpole l'ensemble des info dhcp passant par le commutateur (Discovery, offer, etc.) et que seul les paquets provenant du serveur "digne de confiance" sont transmis au client.
 Donc un serveur non autorisé peut recevoir les paquet DHCPDISCOVER et peut envoyer le paquet DHCPOFFER mais ce paquet n'arrivera jamais au client.
