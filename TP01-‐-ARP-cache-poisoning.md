@@ -3,7 +3,7 @@ Prérequis :
 
 Il faut d'abord capturer l'état initial du réseau (avant l'attaque)
 
-PC cible IT-01 : 
+### PC cible IT-01 : 
 
 ```
 #Voir son addresse MAC
@@ -16,7 +16,7 @@ arp -n
 ping 1.1.1.1
 ```
 
-PC attaquant RED-01 : 
+### PC attaquant RED-01 : 
 
 ```
 #Voir son addresse mac
@@ -27,8 +27,23 @@ arp -n
 
 ```
 
-Routeur RT-01
+### Routeur RT-01 : 
 
 ```
+show ip arp
+```
+
+### Important : 
+
+Noter quelle adresse mac correspond à quelle ip
 
 
+## ATTAQUE : 
+
+vérifier que RED-01 à le forwarding d'activé : 
+
+```
+cat /proc/sys/net/ipv4/ip_forward #output => 1 = activé; 0 = désactivé
+
+#pour l'activer 
+sysctl -w net.ipv4_ip_forward=1
