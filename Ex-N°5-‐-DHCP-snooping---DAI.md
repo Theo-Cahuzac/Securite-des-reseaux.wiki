@@ -1,4 +1,6 @@
 
+
+### Comment fonctionne dhcp snooping : 
 Le dhcp snooping est une sécurité qui est mise sur le switch, il intervient au deuxième niveau du modèle d'OSI.
 Le protocole contrôle l'ensemble des infos dhcp passant par le commutateur (DHCPDISCOVER, DHCPOFFER, etc.) Seul les paquets provenant du serveur dhcp "digne de confiance" sont transmis au client.
 
@@ -28,8 +30,15 @@ L'option 82 ou "informations d'agent relais DHCP" (c'est pour quand le serveur d
 - ne bloque pas les attaque par saturation (dhcpdiscover)
 - ne bloque pas le arp spoofing (mais on voit le DAI plus tard dans le tp)
 	
+**Analyser les résultats avec les commandes ci-dessous**
+```
+sh ip dhcp snooping
 
-**Dynamic arp inspection**
+sh ip dhcp snooping binding vlan 1
+
+```
+
+### Dynamic arp inspection : 
 Protocole pour surveiller les couples adresse MAC - adresse ip, si l'environnement réseau n'est pas configuré en DHCP, DAI se réfère à une ACL (rappel, ACL = Access list) ARP
 
 ### Concrètement comment ca fonctionne : 
