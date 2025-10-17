@@ -32,6 +32,10 @@ On va sur RED-01, dans le terminal on tape "yersinia -I"
 
 <img width="1580" height="138" alt="Capture d’écran du 2025-10-17 09-29-00" src="https://github.com/user-attachments/assets/04000084-14b9-44fe-ab79-ba112272b445" />
 
+**cpu hogging** = "_CPU hogging refers to a situation where a program or process uses an excessive amount of CPU resources, leading to performance degradation for other applications or processes running on the same system._"
+
+=> source : https://www.quora.com/What-is-CPU-hogging (à ne pas confondre avec le "hogging" dont j'ai appris l'existance en cherchant l'autre définition et c'est répugnant)
+
 (fun fact : mon pc a aussi freeze)
 
 
