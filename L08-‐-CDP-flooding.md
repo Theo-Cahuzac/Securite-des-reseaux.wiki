@@ -49,15 +49,9 @@ capture wireshark :
 ***
 
 
-
-**sh cdp neighbors**
-
-
 <img width="769" height="530" alt="Capture d’écran du 2025-10-17 09-17-22" src="https://github.com/user-attachments/assets/54812f58-3ca0-476b-92e4-ac96629bab74" />
 
 ***
-
-**sh processes cpu history**
 
 <img width="700" height="433" alt="Capture d’écran du 2025-10-17 09-38-50" src="https://github.com/user-attachments/assets/92c9bb0f-c4cd-42b3-9d4e-8ae9d24669df" />
 
