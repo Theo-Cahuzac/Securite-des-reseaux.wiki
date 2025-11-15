@@ -10,7 +10,7 @@ passerelle erronée afin d'intercepter le trafic._
 source : le cours 
 
 
-Avant l'attaque : 
+### Avant l'attaque : 
 
 ne configurer que RT-01, SW-01, RED-01 et IT-01 pour l'instant
 
@@ -32,7 +32,7 @@ end
 write memory
 ```
 
-Ne pas oublier d'aller sur RT-01 pour mettre l'option dhcp (ne pas mettre sur RED-01 qui doit avoir l'ip .100) : 
+**Ne pas oublier** d'aller sur RT-01 pour mettre l'option dhcp (ne pas mettre sur RED-01 qui doit avoir l'ip .100) : 
 <img width="413" height="195" alt="Capture d’écran du 2025-11-14 15-23-08" src="https://github.com/user-attachments/assets/87a374eb-f9a8-4067-ab65-f06fbaf8c1a4" />
 
 
@@ -67,9 +67,10 @@ ip dhcp excluded-address 10.1.0.151 10.1.0.255
 end
 write memory
 ```
+
 Cela permet d'avoir aussi une plage d'adresse ip mais différente de celle utilisé par le routeur RT-01
 
-L'attaque : 
+### L'attaque : 
 
 Tout d'abord, éteindre IT-01 ainsi que le routeur rogue et ne garder d'allumé que RED-01, SW-01 et RT-01
 
@@ -87,15 +88,35 @@ Maintenant on peut démarrer le routeur rogue attendre un peu et démarrer la ma
 
 Voilà la machine IT-01 a pris une adresse du routeur rogue avec comme passerelle par défaut l'ip de RED-01. Ce qui fait que RED-01 peut lire tout les paquets de IT-01 (attaque man in the middle). RED-01 n'a plus qu'a utiliser tcpdump => `tcpdump -i eth0 -n host <ip de la cible> -v` pour voir tout ce que fait IT-01
 
+Mais si on s'arrête la et qu'on essaie de générer du traffic vers internet depuis IT-01 on n'y arrive pas pourquoi ?
+Car pour l'instant le RED-01 reçoit les paquets de IT-01 mais il ne les retransmets pas, pour faire ca il faut activer l'ip forwarding : 
+
+=> pour activer l'ip forwarding : 
+`sysctl -w net.ipv4.ip_forward=1`
+
+
+**question du cours** : 
 
 Quel type de requête DHCP est utilisée ? Pourquoi ? => DHCPDiscover car c'est la requête qu'on envoie au serveur dhcp pour demander une adresse ip.
 
-6) Qu'est-ce qui différencie un paquet légitime d'un autre ? rien, seul le comportement de la machine qui l'envoie peut indiquer si c'est légitime ou non.
+Qu'est-ce qui différencie un paquet légitime d'un autre ? rien, seul le comportement de la machine qui l'envoie peut indiquer si c'est légitime ou non.
 
 Que se passe-t-il lorsque plusieurs serveurs DHCP sont présents dans un même sous-
 réseau ? Normalement rien de spécial, les serveurs seront tous dépouillé de leurs adresse. 
 
 Comment se protéger ? DHCP snooping
 
+=> **comment fonctionne le dhcp snooping**: 
+Le dhcp snooping s'active sur les switch et permettent de mettre des ports en "trusted" (pour les équipement légitime) et des ports en "untrusted" (pour les utilisateurs finaux). Cela permet au switch de bloquer des paquets qui semble être frauduleux (paquets dhcp qui viens d'un port untrusted)
 
-La suite bientot
+
+Quelle est l'utilité des différentes options de Yersinia (concernant l'attaque DHCP) ? 
+=> 
+
+_Sending Raw packet_ : Ne sert qu'à tester la réponse du réseau par rapport à des paquest dhcp, ca n'envoie qu'un paquet.
+_Sending Discover packet_ : CE qu'on fait pour surcharger le serveur DHCP.
+_Creating DHCP rogue server_ : Créer un faux serveur DHCP pour voir comment réagit les clients dhcp du réseau
+_Sending release packet_ : Envoyer des faux paquets de "release" pour essayer de dupé les clients et les faire abandonner leurs adresses ip.
+
+
+
