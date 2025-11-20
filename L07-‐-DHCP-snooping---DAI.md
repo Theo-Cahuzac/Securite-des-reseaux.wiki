@@ -40,6 +40,10 @@ sh ip dhcp snooping binding vlan 1
 
 sh ip dhcp snooping binding vlan 1 : demandes au switch d’afficher uniquement les bindings associés au VLAN 1 (Voir quels clients DHCP sont légitimes dans le VLAN 1, qui à réussi à obtenir une add dhcp)
 
+
+Même si on fait `clear dhcp binding *` les machines linux gardent quand même leurs ip car ca ne fait que vider la table du routeur mais en aucun cas ca révoque le bail
+
+
 ### Dynamic arp inspection : 
 Protocole pour surveiller les couples adresse MAC - adresse ip, si l'environnement réseau n'est pas configuré en DHCP, DAI se réfère à une ACL (rappel, ACL = Access list) ARP
 
