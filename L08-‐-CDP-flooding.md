@@ -19,6 +19,16 @@ source : https://medium.com/@suppaboy/cdp-flood-attack-on-cisco-switches-da1ccb0
       no cdp run
 ```
 
+D'abord envoyer un paquet CDP et après quelques temps le switch enverra une réponse avec des TLV (Type-Length-Value) : 
+- Device ID
+- Port ID
+- IP Address
+- software version
+- etc.
+
+Ca permet à un attaquand de cartographier le réseau qu'il veut d'attaquer.
+
+
 ### L'attaque : 
 
 On va sur RED-01, dans le terminal on tape "yersinia -I" 
@@ -56,6 +66,11 @@ capture wireshark :
 <img width="700" height="433" alt="Capture d’écran du 2025-10-17 09-38-50" src="https://github.com/user-attachments/assets/92c9bb0f-c4cd-42b3-9d4e-8ae9d24669df" />
 
 ***
+
+résultat commande "sh cdp neighbors" : 
+```
+
+```
 
 ### Limites : 
 ?
