@@ -73,3 +73,13 @@ ip arp inspection filter VL1-MAC-ALLOWED vlan 1
 	! Donc seul ceux dans la liste peuvent envoyer des paquets arp
 	! Donc la pour l'instant, il n'y à que RED-01 qui est autorisé à envoyer des paquets ARP.
 ```
+
+
+
+Si on essaie de faire `arpspoof -i eth0 -t 10.1.0.51 10.1.0.254` => le switch bloque les paquets (mais pas le port, le port reste actif)
+```
+SW-01(config)#
+*Nov 20 13:06:53.159: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/2, vlan 1.([c201.182f.0000/10.1.0.254/0000.0000.0000/10.1.0.1/13:06:53 UTC Thu Nov 20 2025])
+*Nov 20 13:06:54.159: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/2, vlan 1.([c201.182f.0000/10.1.0.254/0000.0000.0000/10.1.0.1/13:06:54 UTC Thu Nov 20 2025])
+
+```
