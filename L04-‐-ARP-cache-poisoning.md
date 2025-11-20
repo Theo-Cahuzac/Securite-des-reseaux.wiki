@@ -102,7 +102,7 @@ Au niveau hôte, ajouter une entrée statique pour le routeur :
 
 
 
-### Si les clients étaient en DHCP (mais ils sont en statique) : 
+### Si les clients étaient en DHCP (mais ils sont en statique et c'est le sujet du [labo 7 - DHCP snooping DAI](https://github.com/Theo-Cahuzac/Securite-des-reseaux/wiki/L07-%E2%80%90-DHCP-snooping---DAI)) : 
 **Dynamic Arp Inspection** : 
 
 - Le switch ne fait pas confiance aux ARP venant des ports utilisateurs.
